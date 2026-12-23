@@ -1,0 +1,65 @@
+{
+  "title": "Shift",
+  "libs": [
+    "ui",
+    "three"
+  ],
+  "theme": "custom",
+  "collections": {
+    "seats": {
+      "max_records": 2,
+      "about": "Temporary live player seats. Vacated automatically when a player leaves.",
+      "fields": {
+        "slot": "integer, seat 0 or 1",
+        "player": "string, member id of current player",
+        "token": "string, unique page instance",
+        "epoch": "number, session origin in Unix milliseconds",
+        "order": "integer, join order for selecting the longest connected player as simulation host"
+      },
+      "schema": {
+        "slot": {
+          "type": "integer",
+          "min": 0,
+          "max": 1,
+          "required": true
+        },
+        "player": {
+          "type": "string",
+          "required": true
+        },
+        "token": {
+          "type": "string",
+          "required": true
+        },
+        "epoch": {
+          "type": "number",
+          "min": 0
+        },
+        "order": {
+          "type": "integer",
+          "min": 0
+        }
+      }
+    }
+  },
+  "look": {
+    "light": {
+      "ground": "#0b0c0c",
+      "ink": "#ece6d6",
+      "accent": "#e6c485"
+    },
+    "palette": [
+      "#ffdf98",
+      "#aaa79f",
+      "#c1bcac",
+      "#171816",
+      "#58574f",
+      "#f8eacc"
+    ],
+    "type": {
+      "body": "system-ui",
+      "heading": "serif"
+    },
+    "corners": "s"
+  }
+}
