@@ -1,0 +1,3 @@
+export function ambience(){let a=new AudioContext(),out=a.createGain();out.gain.value=.24;out.connect(a.destination)
+ function note(hz,time,vol,len){let o=a.createOscillator(),g=a.createGain(),t=a.currentTime+time;o.frequency.value=hz;o.connect(g);g.connect(out);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.8,len*.11));g.gain.exponentialRampToValueAtTime(.0001,t+len);o.start(t);o.stop(t+len)}
+ let n=0;function bell(){let f=[146.83,110,130.81,98][n++%4];note(f,0,.24,15);note(f*1.501,1,.12,12);for(let j=0;j<4;j++){let b=[293.66,392,440,523.25,587.33,880][Math.floor(Math.random()*6)];note(b,j*1.7,.07,6);note(b*2.01,j*1.7,.023,4)}}bell();let t=setInterval(bell,8150);return ()=>{clearInterval(t);a.close()}}
